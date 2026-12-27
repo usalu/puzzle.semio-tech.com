@@ -1,0 +1,225 @@
+{
+ "schemaVersion": 1,
+ "modules": [
+  {
+   "pluginId": "puzzle",
+   "route": "🔌️plugin-modules",
+   "directory": "🧩️puzzle",
+   "receipt": {
+    "profile": "prototype",
+    "wasmSha256": "5cfee6195f3d26105cbcd0b77646fd8833aa5c73402fe3ae783d8e2d70c1c8ba",
+    "wasmBytes": 247779077,
+    "semanticDescriptorSha256": "45c4cd04c5c48144cca63b9ca4f33dfb30e2935aa851f53c9cf9f67119f10a05",
+    "sourceTreeDigest": "433e4ac75c507e1fe306d53909ca8eb8f4c0cbcb88cf8bf6ca99b9888a21bc44",
+    "provenanceSha256": "43fbdbc77919ece102c278538932bb9a4b61f53cc0aa5b06a5af9419329dd155"
+   },
+   "files": [
+    {
+     "path": "interfaces/semio-framework-capabilities.d.ts",
+     "sha256": "75482da586a92375aa702d6929fef30874aba724d176dd4e08e24689ff7d836a",
+     "bytes": 641
+    },
+    {
+     "path": "interfaces/semio-framework-checkpoint.d.ts",
+     "sha256": "597f60e47dc8169fa7471f3d6a2d3a80fb8f84ee70d039491ee1a0a296bbe032",
+     "bytes": 228
+    },
+    {
+     "path": "interfaces/semio-framework-codec.d.ts",
+     "sha256": "7f73b1715f08c617473611baf78ca3dd1920ed35e4383d0714eb8886814e8049",
+     "bytes": 3241
+    },
+    {
+     "path": "interfaces/semio-framework-describe.d.ts",
+     "sha256": "8c227bfeedacf5aeeb942f35e63a444188ab6dc7afc4a813adf62b61f74be123",
+     "bytes": 106
+    },
+    {
+     "path": "interfaces/semio-framework-effects.d.ts",
+     "sha256": "68125883fdf5376289a8749d191d0947ced5c4a2904da1ed029201f10e777d43",
+     "bytes": 15116
+    },
+    {
+     "path": "interfaces/semio-framework-events.d.ts",
+     "sha256": "d8e6cdeb7c114cc37f192a9f648658b107bae633d540788edecabdba776ca745",
+     "bytes": 10194
+    },
+    {
+     "path": "interfaces/semio-framework-instance-lifetime.d.ts",
+     "sha256": "c9198f9d88e048c4f2cd9f35682a953b64816f53b4e709346c0243205670b6c0",
+     "bytes": 843
+    },
+    {
+     "path": "interfaces/semio-framework-jobs.d.ts",
+     "sha256": "74b19327a1ff2cbbd51c14e7751e3053fdc963aab71f6de14b826cf5fcdb0427",
+     "bytes": 3420
+    },
+    {
+     "path": "interfaces/semio-framework-pure.d.ts",
+     "sha256": "c44146efedd74cd3b133e35721e70ffb46be70fffd388103211bc8ee168a9359",
+     "bytes": 1210
+    },
+    {
+     "path": "interfaces/semio-framework-reactor.d.ts",
+     "sha256": "2cf538d358cce5189454ff7a1834a39286069739d7bd11d9e083d2af7ed25728",
+     "bytes": 12621
+    },
+    {
+     "path": "interfaces/semio-framework-types.d.ts",
+     "sha256": "2b65d9adc754df20cfd36f46879514659814c8884a98b8461720aee0027e61c0",
+     "bytes": 1306
+    },
+    {
+     "path": "interfaces/semio-framework-ui.d.ts",
+     "sha256": "1eaba6370b8a6c4df264f53dfb8e260a257f0bf2087757b17ebec52b8efad4ad",
+     "bytes": 2250
+    },
+    {
+     "path": "interfaces/wasi-cli-environment.d.ts",
+     "sha256": "eeca2d0e2c1eb611cc12522c3a981b6d0bdf788138d13f00e163af78dacbaafd",
+     "bytes": 113
+    },
+    {
+     "path": "interfaces/wasi-cli-exit.d.ts",
+     "sha256": "720d201b983519e4e2578f1427aa6255e6f8d647d17b930578311636c46ff8a4",
+     "bytes": 178
+    },
+    {
+     "path": "interfaces/wasi-cli-stderr.d.ts",
+     "sha256": "fb61790b0a25975a561bb4c760367180980c7d5b4253f8e9ef5dc4522838d11b",
+     "bytes": 164
+    },
+    {
+     "path": "interfaces/wasi-cli-stdin.d.ts",
+     "sha256": "115669b118fa5af84a164b485415049c156c75dccc043a53656a5c3117f2d27b",
+     "bytes": 159
+    },
+    {
+     "path": "interfaces/wasi-cli-stdout.d.ts",
+     "sha256": "75520c5ee4e20a87b105518c6860240d8739c07f577259f3e82263f5beadf3a2",
+     "bytes": 164
+    },
+    {
+     "path": "interfaces/wasi-cli-terminal-input.d.ts",
+     "sha256": "6843388ee8347417a03137beb708159820ee51f11e50adb74a43b2125dd8b453",
+     "bytes": 177
+    },
+    {
+     "path": "interfaces/wasi-cli-terminal-output.d.ts",
+     "sha256": "e48304a744343e6f2ef4a690e2c8052b39fe9ecf3b0ba811e24f5da8de0d2876",
+     "bytes": 179
+    },
+    {
+     "path": "interfaces/wasi-cli-terminal-stderr.d.ts",
+     "sha256": "24c07a3ff663736b07a937bf96dddab5b2ee8be5b3f274d2189ce6c47150b678",
+     "bytes": 208
+    },
+    {
+     "path": "interfaces/wasi-cli-terminal-stdin.d.ts",
+     "sha256": "5aa06eb362181e2a521eee0c6fb3ccc62d27adec7340216395eadb73827b2082",
+     "bytes": 202
+    },
+    {
+     "path": "interfaces/wasi-cli-terminal-stdout.d.ts",
+     "sha256": "d11b2ffbf5937133107a63298221aed819a634d5b679d20393ccf237f3067ddf",
+     "bytes": 208
+    },
+    {
+     "path": "interfaces/wasi-clocks-monotonic-clock.d.ts",
+     "sha256": "2ea3c4b84527959287acb05800fd92df6201626a0c9b819152211ece3fd8c22a",
+     "bytes": 276
+    },
+    {
+     "path": "interfaces/wasi-clocks-wall-clock.d.ts",
+     "sha256": "7725f813d3548dc260f0d21466cff71c10f24df594002a4c1d93b47f7c0b6d10",
+     "bytes": 161
+    },
+    {
+     "path": "interfaces/wasi-io-error.d.ts",
+     "sha256": "0bb03d596597ff171fd0d440687ae69ef08eaa04da6d939d443428cd21f5adff",
+     "bytes": 159
+    },
+    {
+     "path": "interfaces/wasi-io-poll.d.ts",
+     "sha256": "dadacbad59341fb0427b57c1bdf580f850da26831ed60eb5fc6c0e3af536d3a4",
+     "bytes": 235
+    },
+    {
+     "path": "interfaces/wasi-io-streams.d.ts",
+     "sha256": "9423b6b209300589b40034791aeec8a433994e78e91f1330b49e772c5cb87f53",
+     "bytes": 746
+    },
+    {
+     "path": "interfaces/wasi-random-insecure-seed.d.ts",
+     "sha256": "2fede2092f14cd4ea314c2e70b229d3637aa15294844f67df1a8f03e652f79e9",
+     "bytes": 109
+    },
+    {
+     "path": "interfaces/wasi-random-random.d.ts",
+     "sha256": "a9160cde06c45e18a8a2b1d7a6b556109ae0eed7c2ea723cece2dee28b78fd22",
+     "bytes": 92
+    },
+    {
+     "path": "semio_hub_puzzle_component.core.wasm",
+     "sha256": "9c21a0e88dc32facc4d667ce247c7cd0b1a82f6394b501516f299bf1458e5315",
+     "bytes": 247683918
+    },
+    {
+     "path": "semio_hub_puzzle_component.core2.wasm",
+     "sha256": "e5aa0528111d9d9c8497fa44adc2d9645cffec88af6c2cc336a583f8faa43a07",
+     "bytes": 1187
+    },
+    {
+     "path": "semio_hub_puzzle_component.core3.wasm",
+     "sha256": "25b4499f989c56334a06ba92f072c0aa3f8df00d61b94694a18721888a6dbed3",
+     "bytes": 531
+    },
+    {
+     "path": "semio_hub_puzzle_component.d.ts",
+     "sha256": "55a118926bd4de86adc478c4918164bed120a16cec224e61ab4b177d67954276",
+     "bytes": 7319
+    },
+    {
+     "path": "semio_hub_puzzle_component.js",
+     "sha256": "fd1cca78abd8d40e97e6504172ec972d7f22357487502652b4386d958b14b41b",
+     "bytes": 831899
+    },
+    {
+     "path": "🌉️bridge.js",
+     "sha256": "59a8f609438bceb57f04ad2c915c7ea0bf1fca0e8a27a4cd1c5484d87584d88a",
+     "bytes": 61532
+    },
+    {
+     "path": "🔣️.json",
+     "sha256": "d00716054d190b0dde4a0aeba96175e2bf8304451e077f366bfbb80df03802ae",
+     "bytes": 1106455
+    },
+    {
+     "path": "🛂️.descriptor.semio",
+     "sha256": "45c4cd04c5c48144cca63b9ca4f33dfb30e2935aa851f53c9cf9f67119f10a05",
+     "bytes": 290651
+    },
+    {
+     "path": "🟨️.js",
+     "sha256": "cf2784df0afb06056246f02f3f3bcaf6a7f98d32a54a6d7d2fef7afee4116343",
+     "bytes": 9495
+    },
+    {
+     "path": "🧾️receipt.json",
+     "sha256": "faf2a27a1351d1d82a388a243be93bf34af787c486a79784562f469c56d177fe",
+     "bytes": 632
+    },
+    {
+     "path": "🧾️sources.json",
+     "sha256": "7c4388140f56adb081aa4979ecfc2671c84a0032ad029dacc974da9c0463d4cf",
+     "bytes": 3839300
+    },
+    {
+     "path": "🧾️transpile.json",
+     "sha256": "df45649cf60b64a45fb72e59607b7dd15f940737bf19256c8d7906c537de1e33",
+     "bytes": 5512
+    }
+   ]
+  }
+ ]
+}
