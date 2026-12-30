@@ -1,3 +1,4 @@
+import "../../module-delivery.js?v=7d1ca35f2d7941f7";
 /** @generated semio shard worker (H2 — bounded pool, actorId-multiplexed) */
 import { monotonicClock } from "../🪞️vendor/🤝️bytecode-alliance/🪟️preview2-shim/clocks.js";
 const operationClockUs = () => monotonicClock.now() / 1000n;
@@ -62,21 +63,25 @@ self.addEventListener("error", (event) => reportWorkerFault("error", event && ev
 self.addEventListener("unhandledrejection", (event) => reportWorkerFault("unhandledrejection", event && event.reason, null));
 
 const actors = new Map(); // actorId -> { api, moduleUrl }
-const activatingActors = new Set();
+// 🚪️ Activations that are loading, keyed by their core-module holder: a dispose of one only marks it, and its own load closes it.
+const loadingActivations = new Map();
 let lastActivationGeneration = 0n;
 const inFlightTurnActors = new Set();
 // 🚦️ One crossing at a time per actor: a later turn, frame or codec message WAITS behind the running one (FIFO) instead of being refused, because prototype turns last seconds and
 // the host legitimately posts the next crossing (ui acks, drive, lifecycle) while one is still running. The guest itself refuses overlapping calls, so this is the single admission point.
 const actorTurnTails = new Map();
-async function enterActorTurn(actorId) {
-  const previous = actorTurnTails.get(actorId) ?? Promise.resolve();
+function enterActorTurn(actorId) {
+  const previous = actorTurnTails.get(actorId);
   let leave;
   const mine = new Promise((resolve) => { leave = resolve; });
-  const tail = previous.then(() => mine);
+  const tail = previous === undefined ? mine : previous.then(() => mine);
   actorTurnTails.set(actorId, tail);
-  await previous;
-  inFlightTurnActors.add(actorId);
-  return () => { inFlightTurnActors.delete(actorId); leave(); if (actorTurnTails.get(actorId) === tail) actorTurnTails.delete(actorId); };
+  const enter = () => {
+    inFlightTurnActors.add(actorId);
+    return () => { inFlightTurnActors.delete(actorId); leave(); if (actorTurnTails.get(actorId) === tail) actorTurnTails.delete(actorId); };
+  };
+  // 🚪️ A free lane is entered at once, so a load on it starts in the same tick its request arrived.
+  return previous === undefined ? enter() : previous.then(enter);
 }
 let turnSeq = 0;
 let heartbeatSabView = null;
@@ -428,10 +433,19 @@ function actorCoreModules(actorId, activationGeneration, seeds) {
 
 async function loadActor(actorId, activationGeneration, moduleUrl, component, originalAdmission, seeds, guestTrace) {
   if (typeof activationGeneration !== "bigint" || activationGeneration <= lastActivationGeneration || activationGeneration > 0xffffffffffffffffn) throw new Error("actor-close.invalid-activation-generation");
-  if (actors.has(actorId) || activatingActors.has(actorId)) throw new Error("actor-close.activation-already-owned");
   lastActivationGeneration = activationGeneration;
-  activatingActors.add(actorId);
+  // 🚦️ The generation is admitted in arrival order, before any wait; the load itself holds the actor's lane, so a turn, a dispose or the next activation of this actor runs after it.
+  const holder = coreModuleHolder(actorId, activationGeneration);
+  const loading = { closed: false };
+  loadingActivations.set(holder, loading);
+  const entered = enterActorTurn(actorId);
+  const leave = typeof entered === "function" ? entered : await entered;
   try {
+    if (loading.closed) {
+      loading.unloaded = { operation: originalAdmission.operation, generation: originalAdmission.generation };
+      return null;
+    }
+    if (actors.has(actorId)) throw new Error("actor-close.activation-already-owned");
     // 🫀️ The three await boundaries of the longest turn this worker ever runs: the dynamic import
     // (network fetch + WebAssembly.compile + instantiate, all opaque inside one await) and the guest's
     // own `createActorApi`. Each boundary beats explicitly so a console trace names where a slow boot
@@ -450,10 +464,11 @@ async function loadActor(actorId, activationGeneration, moduleUrl, component, or
     actors.set(actorId, entry);
     return entry;
   } catch (failure) {
-    coreModules.release(coreModuleHolder(actorId, activationGeneration));
+    if (!actors.has(actorId)) coreModules.release(holder);
     throw failure;
   } finally {
-    activatingActors.delete(actorId);
+    loadingActivations.delete(holder);
+    leave();
   }
 }
 
@@ -560,18 +575,25 @@ self.addEventListener("message", async (event) => {
     return;
   }
   if (kind === "dispose") {
-    const actor = actors.get(msg.actorId);
-    if (!actor || actor.activationGeneration !== msg.activationGeneration || actor.disposeInProgress) return;
-    actor.disposeRequested = true;
-    actor.disposeInProgress = true;
-    if (inFlightTurnActors.has(msg.actorId)) actor.api.originalSource.cancel();
+    const loading = loadingActivations.get(coreModuleHolder(msg.actorId, msg.activationGeneration));
+    const held = actors.get(msg.actorId);
+    const actor = held?.activationGeneration === msg.activationGeneration ? held : undefined;
+    if (loading) loading.closed = true;
+    else if (!actor || actor.disposeInProgress) return;
+    if (actor) {
+      actor.disposeRequested = true;
+      actor.disposeInProgress = true;
+      if (inFlightTurnActors.has(msg.actorId)) actor.api.originalSource.cancel();
+    }
     beginRequest();
     const leaveTurn = await enterActorTurn(msg.actorId);
     try {
       await closeOriginalActor(msg.actorId, msg.activationGeneration);
+      // 🚪️ Closed before its load started: no source exists, so the admission returns as it was posted.
+      if (loading?.unloaded) self.postMessage({ kind: "original-source-close", actorId: msg.actorId, activationGeneration: msg.activationGeneration, ...loading.unloaded, sourceClosed: true });
     } finally {
       leaveTurn();
-      actor.disposeInProgress = false;
+      if (actor) actor.disposeInProgress = false;
       hostActorInputSeq.delete(msg.actorId);
       endRequest();
     }
@@ -597,7 +619,7 @@ self.addEventListener("message", async (event) => {
   try {
     if (kind === "activate") {
       const entry = await loadActor(actorId, msg.activationGeneration, msg.moduleUrl, msg.component ?? null, msg.originalAdmission, msg.coreModules, msg.guestTrace === true);
-      entry.pendingAssets = msg.assets ?? [];
+      if (entry) entry.pendingAssets = msg.assets ?? [];
       reply(requestId, undefined);
       return;
     }
@@ -774,6 +796,8 @@ self.addEventListener("message", async (event) => {
       : undefined;
     if (terminalActor) requestActor.terminalPoll = true;
     replyError(requestId, error, msg.events, retryableLifecycle, terminalActor);
+    // 🚪️ A load that failed holds no source: a host that closed it meanwhile gets the admission back here; one that did not ignores this and releases it on the failed answer.
+    if (kind === "activate" && msg.originalAdmission) self.postMessage({ kind: "original-source-close", actorId, activationGeneration: msg.activationGeneration, operation: msg.originalAdmission.operation, generation: msg.originalAdmission.generation, sourceClosed: true });
     const traced = actors.get(actorId);
     if (!retryableLifecycle && typeof traced?.api?.guestTrace === "function") {
       const trace = traced.api.guestTrace();

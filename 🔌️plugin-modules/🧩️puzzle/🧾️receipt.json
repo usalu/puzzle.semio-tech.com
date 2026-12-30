@@ -2,12 +2,12 @@
   "schema": "semio.plugin.component-receipt/v1",
   "pluginId": "puzzle",
   "packageId": "semio:puzzle",
-  "profile": "prototype",
+  "profile": "release",
   "target": "wasm32-wasip2",
-  "wasmSha256": "5cfee6195f3d26105cbcd0b77646fd8833aa5c73402fe3ae783d8e2d70c1c8ba",
-  "wasmBytes": 247779077,
-  "semanticDescriptorSha256": "45c4cd04c5c48144cca63b9ca4f33dfb30e2935aa851f53c9cf9f67119f10a05",
+  "wasmSha256": "559877e0a53962f80cc62ef60f20d51d4db4bdb0849b5637bccbec239c8b5c09",
+  "wasmBytes": 245503131,
+  "semanticDescriptorSha256": "f889fcae226fd56565c8cf7af168653f2193b7b1633fb33fe51a0a3575a96783",
   "toolchain": "rustc 1.99.0-nightly (9f36de775bc636c8e88c31a173c2bcb6995956a0)",
-  "sourceTreeDigest": "433e4ac75c507e1fe306d53909ca8eb8f4c0cbcb88cf8bf6ca99b9888a21bc44",
-  "provenanceSha256": "43fbdbc77919ece102c278538932bb9a4b61f53cc0aa5b06a5af9419329dd155"
+  "sourceTreeDigest": "fc0f708bc63547ac5fa86c6d5c1b4ab39c1c491516187a24d355f2eed988cf98",
+  "provenanceSha256": "058c26ff486aa5adce694cbef227406347c04e6edd8afb21afe6d03f9ce73e64"
 }

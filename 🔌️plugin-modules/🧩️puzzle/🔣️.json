@@ -111,6 +111,35 @@
     }
   ],
   "contributions": {
+    "fileTypes": [
+      {
+        "exports": true,
+        "formatKind": "s.puzzle.puzzle2d@1/*",
+        "imports": true,
+        "mediaType": {
+          "class": "data",
+          "form": "value"
+        }
+      },
+      {
+        "exports": true,
+        "formatKind": "s.puzzle.puzzle3d@1/*",
+        "imports": true,
+        "mediaType": {
+          "class": "threeD",
+          "form": "design"
+        }
+      },
+      {
+        "exports": true,
+        "formatKind": "s.puzzle.puzzle5d@1/*",
+        "imports": true,
+        "mediaType": {
+          "class": "kit",
+          "form": "design"
+        }
+      }
+    ],
     "ioEntries": [
       {
         "counterpart": {
@@ -810,6 +839,317 @@
                 "reuse": {
                   "de": "Richtet die Kamera auf die ausgewählten Knoten aus; nur die Ansicht ändert sich.",
                   "en": "Frames the camera on the selected nodes; only the view changes."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "view",
+            "iconId": "sparkles",
+            "id": "fitBoard",
+            "inPalette": true,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Gesamtes Brett einpassen",
+                "en": "Fit whole board"
+              },
+              "reuse": {
+                "de": "Gesamte Baugruppe einpassen",
+                "en": "Fit whole assembly"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Richtet die Kamera auf das gesamte Brett aus; nur die Ansicht ändert sich.",
+                  "en": "Frames the camera on the whole board; only the view changes."
+                },
+                "reuse": {
+                  "de": "Richtet die Kamera auf das gesamte Brett aus; nur die Ansicht ändert sich.",
+                  "en": "Frames the camera on the whole board; only the view changes."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "default": "left",
+                "id": "mode",
+                "label": {
+                  "native": {
+                    "de": "Ausrichten",
+                    "en": "Align"
+                  },
+                  "reuse": {
+                    "de": "Ausrichten",
+                    "en": "Align"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Linksbündig ausrichten",
+                          "en": "Align left"
+                        },
+                        "reuse": {
+                          "de": "Linksbündig ausrichten",
+                          "en": "Align left"
+                        }
+                      },
+                      "value": "left"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Horizontal zentrieren",
+                          "en": "Align center"
+                        },
+                        "reuse": {
+                          "de": "Horizontal zentrieren",
+                          "en": "Align center"
+                        }
+                      },
+                      "value": "center"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Rechtsbündig ausrichten",
+                          "en": "Align right"
+                        },
+                        "reuse": {
+                          "de": "Rechtsbündig ausrichten",
+                          "en": "Align right"
+                        }
+                      },
+                      "value": "right"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Oben ausrichten",
+                          "en": "Align top"
+                        },
+                        "reuse": {
+                          "de": "Oben ausrichten",
+                          "en": "Align top"
+                        }
+                      },
+                      "value": "top"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Vertikal zentrieren",
+                          "en": "Align middle"
+                        },
+                        "reuse": {
+                          "de": "Vertikal zentrieren",
+                          "en": "Align middle"
+                        }
+                      },
+                      "value": "middle"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Unten ausrichten",
+                          "en": "Align bottom"
+                        },
+                        "reuse": {
+                          "de": "Unten ausrichten",
+                          "en": "Align bottom"
+                        }
+                      },
+                      "value": "bottom"
+                    }
+                  ]
+                }
+              }
+            ],
+            "category": "transform",
+            "iconId": "sparkles",
+            "id": "alignSelection",
+            "inPalette": true,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Ausrichten",
+                "en": "Align"
+              },
+              "reuse": {
+                "de": "Ausrichten",
+                "en": "Align"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Richtet die ausgewählten Knoten und Zielbereiche an einer Kante oder Mittellinie aus; gesperrte bleiben stehen.",
+                  "en": "Aligns the selected nodes and target regions on one edge or centre line; locked ones stay."
+                },
+                "reuse": {
+                  "de": "Richtet die ausgewählten Knoten und Zielbereiche an einer Kante oder Mittellinie aus; gesperrte bleiben stehen.",
+                  "en": "Aligns the selected nodes and target regions on one edge or centre line; locked ones stay."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "default": "horizontal",
+                "id": "mode",
+                "label": {
+                  "native": {
+                    "de": "Verteilen",
+                    "en": "Distribute"
+                  },
+                  "reuse": {
+                    "de": "Verteilen",
+                    "en": "Distribute"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Horizontal verteilen",
+                          "en": "Distribute horizontally"
+                        },
+                        "reuse": {
+                          "de": "Horizontal verteilen",
+                          "en": "Distribute horizontally"
+                        }
+                      },
+                      "value": "horizontal"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Vertikal verteilen",
+                          "en": "Distribute vertically"
+                        },
+                        "reuse": {
+                          "de": "Vertikal verteilen",
+                          "en": "Distribute vertically"
+                        }
+                      },
+                      "value": "vertical"
+                    }
+                  ]
+                }
+              }
+            ],
+            "category": "transform",
+            "iconId": "sparkles",
+            "id": "distributeSelection",
+            "inPalette": true,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Verteilen",
+                "en": "Distribute"
+              },
+              "reuse": {
+                "de": "Verteilen",
+                "en": "Distribute"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Verteilt die ausgewählten Knoten und Zielbereiche mit gleichen Abständen; gesperrte bleiben stehen.",
+                  "en": "Spreads the selected nodes and target regions with equal gaps; locked ones stay."
+                },
+                "reuse": {
+                  "de": "Verteilt die ausgewählten Knoten und Zielbereiche mit gleichen Abständen; gesperrte bleiben stehen.",
+                  "en": "Spreads the selected nodes and target regions with equal gaps; locked ones stay."
                 }
               },
               "effects": {
@@ -6905,6 +7245,286 @@
           },
           {
             "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "setKindCompatibility",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Kompatibel mit",
+                "en": "Compatible with"
+              },
+              "reuse": {
+                "de": "Kompatibel mit",
+                "en": "Compatible with"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Erlaubt oder verbietet die Verbindung einer Anschlussart mit einer anderen.",
+                  "en": "Allows or forbids linking one handle kind to another."
+                },
+                "reuse": {
+                  "de": "Erlaubt oder verbietet die Verbindung einer Anschlussart mit einer anderen.",
+                  "en": "Allows or forbids linking one handle kind to another."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "createKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art anlegen",
+                "en": "Create Kind"
+              },
+              "reuse": {
+                "de": "Art anlegen",
+                "en": "Create Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Legt eine neue Art unter einem eindeutigen Namen an.",
+                  "en": "Declares a new kind under a unique name."
+                },
+                "reuse": {
+                  "de": "Legt eine neue Art unter einem eindeutigen Namen an.",
+                  "en": "Declares a new kind under a unique name."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "renameKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art umbenennen",
+                "en": "Rename Kind"
+              },
+              "reuse": {
+                "de": "Art umbenennen",
+                "en": "Rename Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Benennt eine Art um; alle Verwendungen bleiben.",
+                  "en": "Renames one kind; every use keeps it."
+                },
+                "reuse": {
+                  "de": "Benennt eine Art um; alle Verwendungen bleiben.",
+                  "en": "Renames one kind; every use keeps it."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "duplicateKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art duplizieren",
+                "en": "Duplicate Kind"
+              },
+              "reuse": {
+                "de": "Art duplizieren",
+                "en": "Duplicate Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Kopiert eine Art unter einem freien Namen.",
+                  "en": "Copies one kind under an unused name."
+                },
+                "reuse": {
+                  "de": "Kopiert eine Art unter einem freien Namen.",
+                  "en": "Copies one kind under an unused name."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "deleteKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art löschen",
+                "en": "Delete Kind"
+              },
+              "reuse": {
+                "de": "Art löschen",
+                "en": "Delete Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Löscht eine Art; eine verwendete Art braucht eine Entscheidung für ihre Verwendungen.",
+                  "en": "Deletes one kind; a used kind needs a choice for its users."
+                },
+                "reuse": {
+                  "de": "Löscht eine Art; eine verwendete Art braucht eine Entscheidung für ihre Verwendungen.",
+                  "en": "Deletes one kind; a used kind needs a choice for its users."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
             "category": "transfer",
             "iconId": "code",
             "id": "exportSnapshot",
@@ -6977,12 +7597,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Öffnet die Dateiauswahl des Hosts für eine 2D-Puzzle-JSON-Datei; die gewählte Datei ersetzt dann das gesamte Puzzle.",
-                  "en": "Opens the host's file picker for a 2D puzzle JSON file; the chosen file then replaces the whole puzzle."
+                  "de": "Öffnet die Dateiauswahl des Hosts für eine 2D-Puzzle-JSON- oder Textdatei; die gewählte Datei ersetzt dann das gesamte Puzzle.",
+                  "en": "Opens the host's file picker for a 2D puzzle JSON or text file; the chosen file then replaces the whole puzzle."
                 },
                 "reuse": {
-                  "de": "Öffnet die Dateiauswahl des Hosts für eine 2D-Puzzle-JSON-Datei; die gewählte Datei ersetzt dann das gesamte Puzzle.",
-                  "en": "Opens the host's file picker for a 2D puzzle JSON file; the chosen file then replaces the whole puzzle."
+                  "de": "Öffnet die Dateiauswahl des Hosts für eine 2D-Puzzle-JSON- oder Textdatei; die gewählte Datei ersetzt dann das gesamte Puzzle.",
+                  "en": "Opens the host's file picker for a 2D puzzle JSON or text file; the chosen file then replaces the whole puzzle."
                 }
               },
               "effects": {
@@ -7540,23 +8160,23 @@
             "kind": "mutation",
             "label": {
               "native": {
-                "de": "Inspektorknoten aktualisieren",
-                "en": "Patch Inspector Nodes"
+                "de": "Inspektor aktualisieren",
+                "en": "Patch Inspector"
               },
               "reuse": {
-                "de": "Inspektorknoten aktualisieren",
-                "en": "Patch Inspector Nodes"
+                "de": "Inspektor aktualisieren",
+                "en": "Patch Inspector"
               }
             },
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Setzt ein Feld auf den angegebenen Knoten oder per Id adressierten Griffen (etwa Winkel oder Radius eines Griffs); eine leere Id-Liste adressiert alle Knoten.",
-                  "en": "Sets one field on the given nodes, or on handles addressed by id (such as a handle's angle or radius); an empty id list addresses every node."
+                  "de": "Setzt ein Inspektorfeld auf den angegebenen Knoten, Anschlüssen, Kanten oder Zielbereichen; eine leere Id-Liste adressiert alle Knoten. Ein für das Feld ungültiger Wert wird abgelehnt.",
+                  "en": "Sets one inspector field on the given nodes, handles, edges or target regions; an empty id list addresses every node. A value the field cannot hold is refused."
                 },
                 "reuse": {
-                  "de": "Setzt ein Feld auf den angegebenen Knoten oder per Id adressierten Griffen (etwa Winkel oder Radius eines Griffs); eine leere Id-Liste adressiert alle Knoten.",
-                  "en": "Sets one field on the given nodes, or on handles addressed by id (such as a handle's angle or radius); an empty id list addresses every node."
+                  "de": "Setzt ein Inspektorfeld auf den angegebenen Knoten, Anschlüssen, Kanten oder Zielbereichen; eine leere Id-Liste adressiert alle Knoten. Ein für das Feld ungültiger Wert wird abgelehnt.",
+                  "en": "Sets one inspector field on the given nodes, handles, edges or target regions; an empty id list addresses every node. A value the field cannot hold is refused."
                 }
               },
               "effects": {
@@ -8774,6 +9394,264 @@
                 ]
               }
             }
+          },
+          {
+            "args": [
+              {
+                "default": "s.puzzle.puzzle2d@1/*",
+                "id": "formatKind",
+                "label": {
+                  "native": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  },
+                  "reuse": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": ".puzzle2d",
+                "id": "extension",
+                "label": {
+                  "native": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  },
+                  "reuse": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "text/plain",
+                "id": "mediaType",
+                "label": {
+                  "native": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  },
+                  "reuse": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": false,
+                "id": "binary",
+                "label": {
+                  "native": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  },
+                  "reuse": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "transfer",
+            "iconId": "save",
+            "id": "saveArtifactFile",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "shell",
+            "label": {
+              "native": {
+                "de": "Datei speichern",
+                "en": "Save File"
+              },
+              "reuse": {
+                "de": "Datei speichern",
+                "en": "Save File"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "shell.navigate"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "default": "s.puzzle.puzzle2d@1/*",
+                "id": "formatKind",
+                "label": {
+                  "native": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  },
+                  "reuse": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": ".puzzle2d",
+                "id": "extension",
+                "label": {
+                  "native": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  },
+                  "reuse": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "text/plain",
+                "id": "mediaType",
+                "label": {
+                  "native": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  },
+                  "reuse": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": false,
+                "id": "binary",
+                "label": {
+                  "native": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  },
+                  "reuse": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "transfer",
+            "iconId": "folder-open",
+            "id": "openArtifactFile",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "shell",
+            "label": {
+              "native": {
+                "de": "Datei öffnen…",
+                "en": "Open File…"
+              },
+              "reuse": {
+                "de": "Datei öffnen…",
+                "en": "Open File…"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "shell.navigate"
+                ]
+              }
+            }
           }
         ],
         "config": {
@@ -9549,6 +10427,71 @@
                 "en": "Choose on or off for this setting."
               }
             }
+          },
+          {
+            "code": "puzzle.kit-in.too-many-rows",
+            "label": {
+              "native": {
+                "de": "Nichts wurde importiert: Eine Liste des Katalogs darf höchstens {limit} Einträge enthalten.",
+                "en": "Nothing was imported: one list of the catalog may hold at most {limit} entries."
+              },
+              "reuse": {
+                "de": "Nichts wurde importiert: Eine Liste des Katalogs darf höchstens {limit} Einträge enthalten.",
+                "en": "Nothing was imported: one list of the catalog may hold at most {limit} entries."
+              }
+            }
+          },
+          {
+            "code": "puzzle.kit-in.too-many-items",
+            "label": {
+              "native": {
+                "de": "Nichts wurde importiert: Katalog und Arten dieses Dokuments dürfen zusammen höchstens {limit} Einträge enthalten.",
+                "en": "Nothing was imported: the catalog and the kinds of this document may hold at most {limit} entries together."
+              },
+              "reuse": {
+                "de": "Nichts wurde importiert: Katalog und Arten dieses Dokuments dürfen zusammen höchstens {limit} Einträge enthalten.",
+                "en": "Nothing was imported: the catalog and the kinds of this document may hold at most {limit} entries together."
+              }
+            }
+          },
+          {
+            "code": "puzzle.kit-in.too-many-changes",
+            "label": {
+              "native": {
+                "de": "Nichts wurde importiert: Ein Katalog darf höchstens {limit} Änderungen bewirken.",
+                "en": "Nothing was imported: one catalog may make at most {limit} changes."
+              },
+              "reuse": {
+                "de": "Nichts wurde importiert: Ein Katalog darf höchstens {limit} Änderungen bewirken.",
+                "en": "Nothing was imported: one catalog may make at most {limit} changes."
+              }
+            }
+          },
+          {
+            "code": "puzzle.kit-in.too-large",
+            "label": {
+              "native": {
+                "de": "Nichts wurde importiert: Ein Katalog darf höchstens {limit} KiB groß sein.",
+                "en": "Nothing was imported: a catalog may be at most {limit} KiB large."
+              },
+              "reuse": {
+                "de": "Nichts wurde importiert: Ein Katalog darf höchstens {limit} KiB groß sein.",
+                "en": "Nothing was imported: a catalog may be at most {limit} KiB large."
+              }
+            }
+          },
+          {
+            "code": "puzzle.kit-in.invalid",
+            "label": {
+              "native": {
+                "de": "Nichts wurde importiert: Das ist kein lesbarer Baukastenkatalog.",
+                "en": "Nothing was imported: this is not a readable kit catalog."
+              },
+              "reuse": {
+                "de": "Nichts wurde importiert: Das ist kein lesbarer Baukastenkatalog.",
+                "en": "Nothing was imported: this is not a readable kit catalog."
+              }
+            }
           }
         ],
         "iconId": "puzzle",
@@ -9653,8 +10596,12 @@
             "form": "value"
           },
           "artifactSchema": "board.ports.directed.v1",
-          "exportFormats": [],
-          "importFormats": [],
+          "exportFormats": [
+            "s.puzzle.puzzle2d@1/*"
+          ],
+          "importFormats": [
+            "s.puzzle.puzzle2d@1/*"
+          ],
           "ports": []
         },
         "keybindings": [
@@ -9671,6 +10618,13 @@
               "controllerId": "s.puzzle.puzzle2d@1/*#editor"
             },
             "keys": "mod+d"
+          },
+          {
+            "action": {
+              "action": "focusSelection",
+              "controllerId": "s.puzzle.puzzle2d@1/*#editor"
+            },
+            "keys": "f"
           },
           {
             "action": {
@@ -10773,6 +11727,639 @@
             }
           },
           {
+            "args": [
+              {
+                "id": "domainId",
+                "label": {
+                  "native": {
+                    "de": "Domäne",
+                    "en": "Domain"
+                  },
+                  "reuse": {
+                    "de": "Domäne",
+                    "en": "Domain"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "targets",
+                "label": {
+                  "native": {
+                    "de": "Ziele",
+                    "en": "Targets"
+                  },
+                  "reuse": {
+                    "de": "Ziele",
+                    "en": "Targets"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "merge",
+                "label": {
+                  "native": {
+                    "de": "Zusammenführen",
+                    "en": "Merge"
+                  },
+                  "reuse": {
+                    "de": "Zusammenführen",
+                    "en": "Merge"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Ersetzen",
+                          "en": "Replace"
+                        },
+                        "reuse": {
+                          "de": "Ersetzen",
+                          "en": "Replace"
+                        }
+                      },
+                      "value": "replace"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Additiv",
+                          "en": "Additive"
+                        },
+                        "reuse": {
+                          "de": "Additiv",
+                          "en": "Additive"
+                        }
+                      },
+                      "value": "additive"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Subtraktiv",
+                          "en": "Subtractive"
+                        },
+                        "reuse": {
+                          "de": "Subtraktiv",
+                          "en": "Subtractive"
+                        }
+                      },
+                      "value": "subtractive"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Invertierend",
+                          "en": "Invertive"
+                        },
+                        "reuse": {
+                          "de": "Invertierend",
+                          "en": "Invertive"
+                        }
+                      },
+                      "value": "invertive"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Bereich",
+                          "en": "Range"
+                        },
+                        "reuse": {
+                          "de": "Bereich",
+                          "en": "Range"
+                        }
+                      },
+                      "value": "range"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "method",
+                "label": {
+                  "native": {
+                    "de": "Methode",
+                    "en": "Method"
+                  },
+                  "reuse": {
+                    "de": "Methode",
+                    "en": "Method"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Auswahl",
+                          "en": "Pick"
+                        },
+                        "reuse": {
+                          "de": "Auswahl",
+                          "en": "Pick"
+                        }
+                      },
+                      "value": "pick"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Rechteck",
+                          "en": "Rectangle"
+                        },
+                        "reuse": {
+                          "de": "Rechteck",
+                          "en": "Rectangle"
+                        }
+                      },
+                      "value": "rectangle"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Lasso",
+                          "en": "Lasso"
+                        },
+                        "reuse": {
+                          "de": "Lasso",
+                          "en": "Lasso"
+                        }
+                      },
+                      "value": "lasso"
+                    }
+                  ]
+                }
+              }
+            ],
+            "iconId": "mouse-pointer",
+            "id": "interactionSelect",
+            "inPalette": false,
+            "kind": "interaction",
+            "label": {
+              "native": {
+                "de": "Auswählen",
+                "en": "Select"
+              },
+              "reuse": {
+                "de": "Auswählen",
+                "en": "Select"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "id": "domainId",
+                "label": {
+                  "native": {
+                    "de": "Domäne",
+                    "en": "Domain"
+                  },
+                  "reuse": {
+                    "de": "Domäne",
+                    "en": "Domain"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "channel",
+                "label": {
+                  "native": {
+                    "de": "Kanal",
+                    "en": "Channel"
+                  },
+                  "reuse": {
+                    "de": "Kanal",
+                    "en": "Channel"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "targets",
+                "label": {
+                  "native": {
+                    "de": "Ziele",
+                    "en": "Targets"
+                  },
+                  "reuse": {
+                    "de": "Ziele",
+                    "en": "Targets"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "targetId",
+                "label": {
+                  "native": {
+                    "de": "Ziel",
+                    "en": "Target"
+                  },
+                  "reuse": {
+                    "de": "Ziel",
+                    "en": "Target"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "granularityId",
+                "label": {
+                  "native": {
+                    "de": "Granularität",
+                    "en": "Granularity"
+                  },
+                  "reuse": {
+                    "de": "Granularität",
+                    "en": "Granularity"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "iconId": "eye",
+            "id": "interactionHover",
+            "inPalette": false,
+            "kind": "interaction",
+            "label": {
+              "native": {
+                "de": "Darüberfahren",
+                "en": "Hover"
+              },
+              "reuse": {
+                "de": "Darüberfahren",
+                "en": "Hover"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "mouse-pointer-2",
+            "id": "clearSelection",
+            "inPalette": true,
+            "keys": "escape",
+            "kind": "interaction",
+            "label": {
+              "native": {
+                "de": "Auswahl aufheben",
+                "en": "Clear Selection"
+              },
+              "reuse": {
+                "de": "Auswahl aufheben",
+                "en": "Clear Selection"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "maximize-2",
+            "id": "selectAll",
+            "inPalette": true,
+            "keys": "mod+a",
+            "kind": "interaction",
+            "label": {
+              "native": {
+                "de": "Alles auswählen",
+                "en": "Select All"
+              },
+              "reuse": {
+                "de": "Alles auswählen",
+                "en": "Select All"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "id": "domainId",
+                "label": {
+                  "native": {
+                    "de": "Domäne",
+                    "en": "Domain"
+                  },
+                  "reuse": {
+                    "de": "Domäne",
+                    "en": "Domain"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "mode",
+                "label": {
+                  "native": {
+                    "de": "Modus",
+                    "en": "Mode"
+                  },
+                  "reuse": {
+                    "de": "Modus",
+                    "en": "Mode"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Einzeln",
+                          "en": "Single"
+                        },
+                        "reuse": {
+                          "de": "Einzeln",
+                          "en": "Single"
+                        }
+                      },
+                      "value": "single"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Mehrfach",
+                          "en": "Multiple"
+                        },
+                        "reuse": {
+                          "de": "Mehrfach",
+                          "en": "Multiple"
+                        }
+                      },
+                      "value": "multiple"
+                    }
+                  ]
+                }
+              }
+            ],
+            "iconId": "sliders-horizontal",
+            "id": "setSelectionMode",
+            "inPalette": true,
+            "kind": "interaction",
+            "label": {
+              "native": {
+                "de": "Auswahlmodus festlegen",
+                "en": "Set Selection Mode"
+              },
+              "reuse": {
+                "de": "Auswahlmodus festlegen",
+                "en": "Set Selection Mode"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "id": "domainId",
+                "label": {
+                  "native": {
+                    "de": "Domäne",
+                    "en": "Domain"
+                  },
+                  "reuse": {
+                    "de": "Domäne",
+                    "en": "Domain"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "granularityId",
+                "label": {
+                  "native": {
+                    "de": "Granularität",
+                    "en": "Granularity"
+                  },
+                  "reuse": {
+                    "de": "Granularität",
+                    "en": "Granularity"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "iconId": "layers",
+            "id": "setInteractionGranularity",
+            "inPalette": true,
+            "kind": "interaction",
+            "label": {
+              "native": {
+                "de": "Granularität festlegen",
+                "en": "Set Granularity"
+              },
+              "reuse": {
+                "de": "Granularität festlegen",
+                "en": "Set Granularity"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
             "args": [],
             "iconId": "square",
             "id": "cancelTypedOperation",
@@ -11114,8 +12701,7 @@
             "children": [
               {
                 "kind": "window",
-                "title": "Board",
-                "windowKindId": "framework.window.mesh"
+                "windowKindId": "puzzle2d-view-board"
               }
             ],
             "kind": "stack"
@@ -11131,7 +12717,94 @@
         "faultNotices": [],
         "iconId": "puzzle",
         "id": "s.puzzle.puzzle2d@1/*#viewer",
-        "interactions": [],
+        "interactions": [
+          {
+            "granularities": [
+              {
+                "iconId": "circle-dot",
+                "id": "node",
+                "label": {
+                  "native": {
+                    "de": "Knoten",
+                    "en": "Node"
+                  },
+                  "reuse": {
+                    "de": "Knoten",
+                    "en": "Node"
+                  }
+                }
+              },
+              {
+                "iconId": "link",
+                "id": "edge",
+                "label": {
+                  "native": {
+                    "de": "Kante",
+                    "en": "Edge"
+                  },
+                  "reuse": {
+                    "de": "Kante",
+                    "en": "Edge"
+                  }
+                }
+              },
+              {
+                "iconId": "target",
+                "id": "handle",
+                "label": {
+                  "native": {
+                    "de": "Anschluss",
+                    "en": "Handle"
+                  },
+                  "reuse": {
+                    "de": "Anschluss",
+                    "en": "Handle"
+                  }
+                }
+              }
+            ],
+            "hierarchy": {
+              "kind": "topology"
+            },
+            "hover": {
+              "broadcast": true,
+              "channels": [
+                "pointer"
+              ],
+              "enabled": true,
+              "transitive": false
+            },
+            "id": "vortex",
+            "label": {
+              "native": {
+                "de": "Brett",
+                "en": "Board"
+              },
+              "reuse": {
+                "de": "Brett",
+                "en": "Board"
+              }
+            },
+            "selection": {
+              "broadcast": true,
+              "merges": [
+                "replace",
+                "additive",
+                "subtractive",
+                "invertive"
+              ],
+              "methods": [
+                "pick",
+                "rectangle"
+              ],
+              "modes": [
+                "multiple",
+                "single"
+              ],
+              "transitive": false
+            }
+          }
+        ],
         "io": {
           "artifact": {
             "componentKind": "",
@@ -11155,6 +12828,20 @@
               "controllerId": "s.puzzle.puzzle2d@1/*#viewer"
             },
             "keys": "mod+c"
+          },
+          {
+            "action": {
+              "action": "clearSelection",
+              "controllerId": "s.puzzle.puzzle2d@1/*#viewer"
+            },
+            "keys": "escape"
+          },
+          {
+            "action": {
+              "action": "selectAll",
+              "controllerId": "s.puzzle.puzzle2d@1/*#viewer"
+            },
+            "keys": "mod+a"
           }
         ],
         "label": {
@@ -11218,19 +12905,21 @@
         "windowKinds": [
           {
             "actions": [],
-            "bodyKey": "framework.window.mesh",
+            "bodyKey": "puzzle.2d.view.board",
             "capabilities": [],
-            "iconId": "box",
-            "id": "framework.window.mesh",
-            "interactions": [],
+            "iconId": "layout-grid",
+            "id": "puzzle2d-view-board",
+            "interactions": [
+              "vortex"
+            ],
             "label": {
               "native": {
-                "de": "Netz",
-                "en": "Mesh"
+                "de": "Brett",
+                "en": "Board"
               },
               "reuse": {
-                "de": "Netz",
-                "en": "Mesh"
+                "de": "Brett",
+                "en": "Board"
               }
             },
             "options": {
@@ -11238,7 +12927,7 @@
                 "kind": "none"
               }
             },
-            "surfaceKind": "world-3d",
+            "surfaceKind": "board-2d",
             "utilities": []
           }
         ]
@@ -17067,11 +18756,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Hexagonal Cut Concrete Forest Left",
+                          "de": "Sechseckschnitt-Betonwald links",
                           "en": "Hexagonal Cut Concrete Forest Left"
                         },
                         "reuse": {
-                          "de": "Hexagonal Cut Concrete Forest Left",
+                          "de": "Sechseckschnitt-Betonwald links",
                           "en": "Hexagonal Cut Concrete Forest Left"
                         }
                       },
@@ -17080,11 +18769,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Hexagonal Cut Concrete Forest Right",
+                          "de": "Sechseckschnitt-Betonwald rechts",
                           "en": "Hexagonal Cut Concrete Forest Right"
                         },
                         "reuse": {
-                          "de": "Hexagonal Cut Concrete Forest Right",
+                          "de": "Sechseckschnitt-Betonwald rechts",
                           "en": "Hexagonal Cut Concrete Forest Right"
                         }
                       },
@@ -17093,11 +18782,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Base",
+                          "de": "Sockel",
                           "en": "Base"
                         },
                         "reuse": {
-                          "de": "Base",
+                          "de": "Sockel",
                           "en": "Base"
                         }
                       },
@@ -17106,11 +18795,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Bridge",
+                          "de": "Brücke",
                           "en": "Bridge"
                         },
                         "reuse": {
-                          "de": "Bridge",
+                          "de": "Brücke",
                           "en": "Bridge"
                         }
                       },
@@ -17119,11 +18808,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capital",
+                          "de": "Kapitell",
                           "en": "Capital"
                         },
                         "reuse": {
-                          "de": "Capital",
+                          "de": "Kapitell",
                           "en": "Capital"
                         }
                       },
@@ -17132,11 +18821,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony Backslash",
+                          "de": "Kapsel mit Balkon Rückschrägstrich",
                           "en": "Capsule With Balcony Backslash"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony Backslash",
+                          "de": "Kapsel mit Balkon Rückschrägstrich",
                           "en": "Capsule With Balcony Backslash"
                         }
                       },
@@ -17145,11 +18834,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony J",
+                          "de": "Kapsel mit Balkon J",
                           "en": "Capsule With Balcony J"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony J",
+                          "de": "Kapsel mit Balkon J",
                           "en": "Capsule With Balcony J"
                         }
                       },
@@ -17158,11 +18847,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony L",
+                          "de": "Kapsel mit Balkon L",
                           "en": "Capsule With Balcony L"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony L",
+                          "de": "Kapsel mit Balkon L",
                           "en": "Capsule With Balcony L"
                         }
                       },
@@ -17171,11 +18860,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony P",
+                          "de": "Kapsel mit Balkon P",
                           "en": "Capsule With Balcony P"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony P",
+                          "de": "Kapsel mit Balkon P",
                           "en": "Capsule With Balcony P"
                         }
                       },
@@ -17184,11 +18873,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony S",
+                          "de": "Kapsel mit Balkon S",
                           "en": "Capsule With Balcony S"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony S",
+                          "de": "Kapsel mit Balkon S",
                           "en": "Capsule With Balcony S"
                         }
                       },
@@ -17197,11 +18886,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony Slash",
+                          "de": "Kapsel mit Balkon Schrägstrich",
                           "en": "Capsule With Balcony Slash"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony Slash",
+                          "de": "Kapsel mit Balkon Schrägstrich",
                           "en": "Capsule With Balcony Slash"
                         }
                       },
@@ -17210,11 +18899,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "First Storey Tambour",
+                          "de": "Tambour erstes Geschoss",
                           "en": "First Storey Tambour"
                         },
                         "reuse": {
-                          "de": "First Storey Tambour",
+                          "de": "Tambour erstes Geschoss",
                           "en": "First Storey Tambour"
                         }
                       },
@@ -17223,11 +18912,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Last Storey Tambour",
+                          "de": "Tambour letztes Geschoss",
                           "en": "Last Storey Tambour"
                         },
                         "reuse": {
-                          "de": "Last Storey Tambour",
+                          "de": "Tambour letztes Geschoss",
                           "en": "Last Storey Tambour"
                         }
                       },
@@ -18196,6 +19885,286 @@
             "args": [],
             "category": "document",
             "iconId": "sparkles",
+            "id": "createKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art anlegen",
+                "en": "Create Kind"
+              },
+              "reuse": {
+                "de": "Art anlegen",
+                "en": "Create Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Legt eine neue Objekt-, Vortex- oder Anziehungsart an.",
+                  "en": "Declares a new object, vortex or attraction kind."
+                },
+                "reuse": {
+                  "de": "Legt eine neue Objekt-, Vortex- oder Anziehungsart an.",
+                  "en": "Declares a new object, vortex or attraction kind."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "renameKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art umbenennen",
+                "en": "Rename Kind"
+              },
+              "reuse": {
+                "de": "Art umbenennen",
+                "en": "Rename Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Benennt eine Art um; alle Verwendungen bleiben.",
+                  "en": "Renames one kind; everything that uses it stays."
+                },
+                "reuse": {
+                  "de": "Benennt eine Art um; alle Verwendungen bleiben.",
+                  "en": "Renames one kind; everything that uses it stays."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "duplicateKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art duplizieren",
+                "en": "Duplicate Kind"
+              },
+              "reuse": {
+                "de": "Art duplizieren",
+                "en": "Duplicate Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Kopiert eine Art unter neuem Namen.",
+                  "en": "Copies one kind under a new name."
+                },
+                "reuse": {
+                  "de": "Kopiert eine Art unter neuem Namen.",
+                  "en": "Copies one kind under a new name."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "deleteKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art löschen",
+                "en": "Delete Kind"
+              },
+              "reuse": {
+                "de": "Art löschen",
+                "en": "Delete Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Löscht eine Art; eine verwendete Art braucht eine Entscheidung für ihre Verwendungen.",
+                  "en": "Deletes one kind; a used kind needs a choice for its users."
+                },
+                "reuse": {
+                  "de": "Löscht eine Art; eine verwendete Art braucht eine Entscheidung für ihre Verwendungen.",
+                  "en": "Deletes one kind; a used kind needs a choice for its users."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "setKindCompatibility",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Kompatibel mit",
+                "en": "Compatible with"
+              },
+              "reuse": {
+                "de": "Kompatibel mit",
+                "en": "Compatible with"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Erlaubt oder verbietet die Verbindung einer Vortex-Art mit einer anderen.",
+                  "en": "Allows or forbids linking one vortex kind to another."
+                },
+                "reuse": {
+                  "de": "Erlaubt oder verbietet die Verbindung einer Vortex-Art mit einer anderen.",
+                  "en": "Allows or forbids linking one vortex kind to another."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
             "id": "deleteAttraction",
             "inPalette": false,
             "keybindings": [],
@@ -19098,6 +21067,264 @@
                 ]
               }
             }
+          },
+          {
+            "args": [
+              {
+                "default": "s.puzzle.puzzle3d@1/*",
+                "id": "formatKind",
+                "label": {
+                  "native": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  },
+                  "reuse": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": ".puzzle3d",
+                "id": "extension",
+                "label": {
+                  "native": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  },
+                  "reuse": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "text/plain",
+                "id": "mediaType",
+                "label": {
+                  "native": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  },
+                  "reuse": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": false,
+                "id": "binary",
+                "label": {
+                  "native": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  },
+                  "reuse": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "transfer",
+            "iconId": "save",
+            "id": "saveArtifactFile",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "shell",
+            "label": {
+              "native": {
+                "de": "Datei speichern",
+                "en": "Save File"
+              },
+              "reuse": {
+                "de": "Datei speichern",
+                "en": "Save File"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "shell.navigate"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "default": "s.puzzle.puzzle3d@1/*",
+                "id": "formatKind",
+                "label": {
+                  "native": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  },
+                  "reuse": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": ".puzzle3d",
+                "id": "extension",
+                "label": {
+                  "native": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  },
+                  "reuse": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "text/plain",
+                "id": "mediaType",
+                "label": {
+                  "native": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  },
+                  "reuse": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": false,
+                "id": "binary",
+                "label": {
+                  "native": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  },
+                  "reuse": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "transfer",
+            "iconId": "folder-open",
+            "id": "openArtifactFile",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "shell",
+            "label": {
+              "native": {
+                "de": "Datei öffnen…",
+                "en": "Open File…"
+              },
+              "reuse": {
+                "de": "Datei öffnen…",
+                "en": "Open File…"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "shell.navigate"
+                ]
+              }
+            }
           }
         ],
         "config": {
@@ -19167,11 +21394,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Hexagonal Cut Concrete Forest Left",
+                          "de": "Sechseckschnitt-Betonwald links",
                           "en": "Hexagonal Cut Concrete Forest Left"
                         },
                         "reuse": {
-                          "de": "Hexagonal Cut Concrete Forest Left",
+                          "de": "Sechseckschnitt-Betonwald links",
                           "en": "Hexagonal Cut Concrete Forest Left"
                         }
                       },
@@ -19180,11 +21407,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Hexagonal Cut Concrete Forest Right",
+                          "de": "Sechseckschnitt-Betonwald rechts",
                           "en": "Hexagonal Cut Concrete Forest Right"
                         },
                         "reuse": {
-                          "de": "Hexagonal Cut Concrete Forest Right",
+                          "de": "Sechseckschnitt-Betonwald rechts",
                           "en": "Hexagonal Cut Concrete Forest Right"
                         }
                       },
@@ -19193,11 +21420,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Base",
+                          "de": "Sockel",
                           "en": "Base"
                         },
                         "reuse": {
-                          "de": "Base",
+                          "de": "Sockel",
                           "en": "Base"
                         }
                       },
@@ -19206,11 +21433,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Bridge",
+                          "de": "Brücke",
                           "en": "Bridge"
                         },
                         "reuse": {
-                          "de": "Bridge",
+                          "de": "Brücke",
                           "en": "Bridge"
                         }
                       },
@@ -19219,11 +21446,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capital",
+                          "de": "Kapitell",
                           "en": "Capital"
                         },
                         "reuse": {
-                          "de": "Capital",
+                          "de": "Kapitell",
                           "en": "Capital"
                         }
                       },
@@ -19232,11 +21459,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony Backslash",
+                          "de": "Kapsel mit Balkon Rückschrägstrich",
                           "en": "Capsule With Balcony Backslash"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony Backslash",
+                          "de": "Kapsel mit Balkon Rückschrägstrich",
                           "en": "Capsule With Balcony Backslash"
                         }
                       },
@@ -19245,11 +21472,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony J",
+                          "de": "Kapsel mit Balkon J",
                           "en": "Capsule With Balcony J"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony J",
+                          "de": "Kapsel mit Balkon J",
                           "en": "Capsule With Balcony J"
                         }
                       },
@@ -19258,11 +21485,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony L",
+                          "de": "Kapsel mit Balkon L",
                           "en": "Capsule With Balcony L"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony L",
+                          "de": "Kapsel mit Balkon L",
                           "en": "Capsule With Balcony L"
                         }
                       },
@@ -19271,11 +21498,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony P",
+                          "de": "Kapsel mit Balkon P",
                           "en": "Capsule With Balcony P"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony P",
+                          "de": "Kapsel mit Balkon P",
                           "en": "Capsule With Balcony P"
                         }
                       },
@@ -19284,11 +21511,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony S",
+                          "de": "Kapsel mit Balkon S",
                           "en": "Capsule With Balcony S"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony S",
+                          "de": "Kapsel mit Balkon S",
                           "en": "Capsule With Balcony S"
                         }
                       },
@@ -19297,11 +21524,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony Slash",
+                          "de": "Kapsel mit Balkon Schrägstrich",
                           "en": "Capsule With Balcony Slash"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony Slash",
+                          "de": "Kapsel mit Balkon Schrägstrich",
                           "en": "Capsule With Balcony Slash"
                         }
                       },
@@ -19310,11 +21537,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "First Storey Tambour",
+                          "de": "Tambour erstes Geschoss",
                           "en": "First Storey Tambour"
                         },
                         "reuse": {
-                          "de": "First Storey Tambour",
+                          "de": "Tambour erstes Geschoss",
                           "en": "First Storey Tambour"
                         }
                       },
@@ -19323,11 +21550,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Last Storey Tambour",
+                          "de": "Tambour letztes Geschoss",
                           "en": "Last Storey Tambour"
                         },
                         "reuse": {
-                          "de": "Last Storey Tambour",
+                          "de": "Tambour letztes Geschoss",
                           "en": "Last Storey Tambour"
                         }
                       },
@@ -19844,12 +22071,12 @@
             {
               "body": {
                 "native": {
-                  "de": "Aktivieren Sie das Transformieren-Hilfsmittel, um Objekte zu verschieben und zu drehen.",
-                  "en": "Activate the Transform utility to move and rotate Objects in the scene."
+                  "de": "Aktivieren Sie das Transformieren-Hilfsmittel, um Objekte zu verschieben und zu drehen, oder ziehen Sie eines einfach, um es zu verschieben.",
+                  "en": "Activate the Transform utility to move and rotate Objects in the scene, or simply drag one to move it."
                 },
                 "reuse": {
-                  "de": "Aktivieren Sie das Transformieren-Hilfsmittel, um Baukomponenten zu verschieben und zu drehen.",
-                  "en": "Activate the Transform utility to move and rotate Building components in the scene."
+                  "de": "Aktivieren Sie das Transformieren-Hilfsmittel, um Baukomponenten zu verschieben und zu drehen, oder ziehen Sie eines einfach, um es zu verschieben.",
+                  "en": "Activate the Transform utility to move and rotate Building components in the scene, or simply drag one to move it."
                 }
               },
               "demonstrations": [],
@@ -19914,8 +22141,12 @@
             "form": "design"
           },
           "artifactSchema": "puzzle.3d",
-          "exportFormats": [],
-          "importFormats": [],
+          "exportFormats": [
+            "s.puzzle.puzzle3d@1/*"
+          ],
+          "importFormats": [
+            "s.puzzle.puzzle3d@1/*"
+          ],
           "ports": [
             {
               "direction": "in",
@@ -19941,13 +22172,6 @@
           ]
         },
         "keybindings": [
-          {
-            "action": {
-              "action": "engagementAbort",
-              "controllerId": "s.puzzle.puzzle3d@1/*#editor"
-            },
-            "keys": "escape"
-          },
           {
             "action": {
               "action": "deleteSelection",
@@ -20031,6 +22255,13 @@
               "controllerId": "s.puzzle.puzzle3d@1/*#editor"
             },
             "keys": "mod+v"
+          },
+          {
+            "action": {
+              "action": "clearSelection",
+              "controllerId": "s.puzzle.puzzle3d@1/*#editor"
+            },
+            "keys": "escape"
           },
           {
             "action": {
@@ -27821,7 +30052,80 @@
         },
         "commands": [
           {
-            "args": [],
+            "args": [
+              {
+                "default": "json",
+                "id": "format",
+                "label": {
+                  "native": {
+                    "de": "Format",
+                    "en": "Format"
+                  },
+                  "reuse": {
+                    "de": "Format",
+                    "en": "Format"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "JSON",
+                          "en": "JSON"
+                        },
+                        "reuse": {
+                          "de": "JSON",
+                          "en": "JSON"
+                        }
+                      },
+                      "value": "json"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Puzzle-Text (.puzzle5d)",
+                          "en": "Puzzle text (.puzzle5d)"
+                        },
+                        "reuse": {
+                          "de": "Puzzle-Text (.puzzle5d)",
+                          "en": "Puzzle text (.puzzle5d)"
+                        }
+                      },
+                      "value": "dsl"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "ZIP-Archiv",
+                          "en": "ZIP archive"
+                        },
+                        "reuse": {
+                          "de": "ZIP-Archiv",
+                          "en": "ZIP archive"
+                        }
+                      },
+                      "value": "zip"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "PNG-Bild des 2D-Bretts",
+                          "en": "PNG image of the 2D board"
+                        },
+                        "reuse": {
+                          "de": "PNG-Bild des 2D-Bretts",
+                          "en": "PNG image of the 2D board"
+                        }
+                      },
+                      "value": "png"
+                    }
+                  ]
+                }
+              }
+            ],
             "category": "transfer",
             "iconId": "code",
             "id": "exportSnapshot",
@@ -27841,12 +30145,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Schreibt das gesamte 5D-Puzzle als JSON in eine heruntergeladene, nach dem aktiven Beispiel benannte Datei auf dem Rechner des Nutzers.",
-                  "en": "Writes the whole 5D puzzle as JSON to a downloaded file named after the active example on the user's machine."
+                  "de": "Schreibt das gesamte 5D-Puzzle als JSON, Puzzle-Text oder ZIP, oder sein 2D-Brett als PNG, in eine heruntergeladene, nach dem Dokument benannte Datei.",
+                  "en": "Writes the whole 5D puzzle as JSON, puzzle text or ZIP, or its 2D board as a PNG, to a downloaded file named after the document."
                 },
                 "reuse": {
-                  "de": "Schreibt das gesamte 5D-Puzzle als JSON in eine heruntergeladene, nach dem aktiven Beispiel benannte Datei auf dem Rechner des Nutzers.",
-                  "en": "Writes the whole 5D puzzle as JSON to a downloaded file named after the active example on the user's machine."
+                  "de": "Schreibt das gesamte 5D-Puzzle als JSON, Puzzle-Text oder ZIP, oder sein 2D-Brett als PNG, in eine heruntergeladene, nach dem Dokument benannte Datei.",
+                  "en": "Writes the whole 5D puzzle as JSON, puzzle text or ZIP, or its 2D board as a PNG, to a downloaded file named after the document."
                 }
               },
               "effects": {
@@ -28169,11 +30473,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Hexagonal Cut Concrete Forest Left",
+                          "de": "Sechseckschnitt-Betonwald links",
                           "en": "Hexagonal Cut Concrete Forest Left"
                         },
                         "reuse": {
-                          "de": "Hexagonal Cut Concrete Forest Left",
+                          "de": "Sechseckschnitt-Betonwald links",
                           "en": "Hexagonal Cut Concrete Forest Left"
                         }
                       },
@@ -28182,11 +30486,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Base",
+                          "de": "Sockel",
                           "en": "Base"
                         },
                         "reuse": {
-                          "de": "Base",
+                          "de": "Sockel",
                           "en": "Base"
                         }
                       },
@@ -28195,11 +30499,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Bridge",
+                          "de": "Brücke",
                           "en": "Bridge"
                         },
                         "reuse": {
-                          "de": "Bridge",
+                          "de": "Brücke",
                           "en": "Bridge"
                         }
                       },
@@ -28208,11 +30512,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capital",
+                          "de": "Kapitell",
                           "en": "Capital"
                         },
                         "reuse": {
-                          "de": "Capital",
+                          "de": "Kapitell",
                           "en": "Capital"
                         }
                       },
@@ -28221,11 +30525,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony Backslash",
+                          "de": "Kapsel mit Balkon Rückschrägstrich",
                           "en": "Capsule With Balcony Backslash"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony Backslash",
+                          "de": "Kapsel mit Balkon Rückschrägstrich",
                           "en": "Capsule With Balcony Backslash"
                         }
                       },
@@ -28234,11 +30538,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony J",
+                          "de": "Kapsel mit Balkon J",
                           "en": "Capsule With Balcony J"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony J",
+                          "de": "Kapsel mit Balkon J",
                           "en": "Capsule With Balcony J"
                         }
                       },
@@ -28247,11 +30551,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony L",
+                          "de": "Kapsel mit Balkon L",
                           "en": "Capsule With Balcony L"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony L",
+                          "de": "Kapsel mit Balkon L",
                           "en": "Capsule With Balcony L"
                         }
                       },
@@ -28260,11 +30564,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony P",
+                          "de": "Kapsel mit Balkon P",
                           "en": "Capsule With Balcony P"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony P",
+                          "de": "Kapsel mit Balkon P",
                           "en": "Capsule With Balcony P"
                         }
                       },
@@ -28273,11 +30577,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony S",
+                          "de": "Kapsel mit Balkon S",
                           "en": "Capsule With Balcony S"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony S",
+                          "de": "Kapsel mit Balkon S",
                           "en": "Capsule With Balcony S"
                         }
                       },
@@ -28286,11 +30590,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony Slash",
+                          "de": "Kapsel mit Balkon Schrägstrich",
                           "en": "Capsule With Balcony Slash"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony Slash",
+                          "de": "Kapsel mit Balkon Schrägstrich",
                           "en": "Capsule With Balcony Slash"
                         }
                       },
@@ -28299,11 +30603,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "First Storey Tambour",
+                          "de": "Tambour erstes Geschoss",
                           "en": "First Storey Tambour"
                         },
                         "reuse": {
-                          "de": "First Storey Tambour",
+                          "de": "Tambour erstes Geschoss",
                           "en": "First Storey Tambour"
                         }
                       },
@@ -28312,11 +30616,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Last Storey Tambour",
+                          "de": "Tambour letztes Geschoss",
                           "en": "Last Storey Tambour"
                         },
                         "reuse": {
-                          "de": "Last Storey Tambour",
+                          "de": "Tambour letztes Geschoss",
                           "en": "Last Storey Tambour"
                         }
                       },
@@ -29714,6 +32018,286 @@
             }
           },
           {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "createKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art anlegen",
+                "en": "Create Kind"
+              },
+              "reuse": {
+                "de": "Art anlegen",
+                "en": "Create Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Legt eine neue Teile-, Griff- oder Verbinderart an.",
+                  "en": "Declares a new part, grip or fastener kind."
+                },
+                "reuse": {
+                  "de": "Legt eine neue Teile-, Griff- oder Verbinderart an.",
+                  "en": "Declares a new part, grip or fastener kind."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "renameKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art umbenennen",
+                "en": "Rename Kind"
+              },
+              "reuse": {
+                "de": "Art umbenennen",
+                "en": "Rename Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Benennt eine Art um; alle Verwendungen bleiben.",
+                  "en": "Renames one kind; everything that uses it stays."
+                },
+                "reuse": {
+                  "de": "Benennt eine Art um; alle Verwendungen bleiben.",
+                  "en": "Renames one kind; everything that uses it stays."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "duplicateKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art duplizieren",
+                "en": "Duplicate Kind"
+              },
+              "reuse": {
+                "de": "Art duplizieren",
+                "en": "Duplicate Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Kopiert eine Art unter neuem Namen.",
+                  "en": "Copies one kind under a new name."
+                },
+                "reuse": {
+                  "de": "Kopiert eine Art unter neuem Namen.",
+                  "en": "Copies one kind under a new name."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "deleteKind",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Art löschen",
+                "en": "Delete Kind"
+              },
+              "reuse": {
+                "de": "Art löschen",
+                "en": "Delete Kind"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Löscht eine Art; eine verwendete Art braucht eine Entscheidung für ihre Verwendungen.",
+                  "en": "Deletes one kind; a used kind needs a choice for its users."
+                },
+                "reuse": {
+                  "de": "Löscht eine Art; eine verwendete Art braucht eine Entscheidung für ihre Verwendungen.",
+                  "en": "Deletes one kind; a used kind needs a choice for its users."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "setKindCompatibility",
+            "inPalette": false,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Kompatibel mit",
+                "en": "Compatible with"
+              },
+              "reuse": {
+                "de": "Kompatibel mit",
+                "en": "Compatible with"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Erlaubt oder verbietet die Verbindung einer Griffart mit einer anderen.",
+                  "en": "Allows or forbids linking one grip kind to another."
+                },
+                "reuse": {
+                  "de": "Erlaubt oder verbietet die Verbindung einer Griffart mit einer anderen.",
+                  "en": "Allows or forbids linking one grip kind to another."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
             "args": [
               {
                 "id": "id",
@@ -30568,6 +33152,264 @@
                 ]
               }
             }
+          },
+          {
+            "args": [
+              {
+                "default": "s.puzzle.puzzle5d@1/*",
+                "id": "formatKind",
+                "label": {
+                  "native": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  },
+                  "reuse": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": ".puzzle5d",
+                "id": "extension",
+                "label": {
+                  "native": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  },
+                  "reuse": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "text/plain",
+                "id": "mediaType",
+                "label": {
+                  "native": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  },
+                  "reuse": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": false,
+                "id": "binary",
+                "label": {
+                  "native": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  },
+                  "reuse": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "transfer",
+            "iconId": "save",
+            "id": "saveArtifactFile",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "shell",
+            "label": {
+              "native": {
+                "de": "Datei speichern",
+                "en": "Save File"
+              },
+              "reuse": {
+                "de": "Datei speichern",
+                "en": "Save File"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "shell.navigate"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "default": "s.puzzle.puzzle5d@1/*",
+                "id": "formatKind",
+                "label": {
+                  "native": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  },
+                  "reuse": {
+                    "de": "Formatart",
+                    "en": "Format kind"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": ".puzzle5d",
+                "id": "extension",
+                "label": {
+                  "native": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  },
+                  "reuse": {
+                    "de": "Dateiendung",
+                    "en": "File extension"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "text/plain",
+                "id": "mediaType",
+                "label": {
+                  "native": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  },
+                  "reuse": {
+                    "de": "Medientyp",
+                    "en": "Media type"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": false,
+                "id": "binary",
+                "label": {
+                  "native": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  },
+                  "reuse": {
+                    "de": "Binär",
+                    "en": "Binary"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "transfer",
+            "iconId": "folder-open",
+            "id": "openArtifactFile",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "shell",
+            "label": {
+              "native": {
+                "de": "Datei öffnen…",
+                "en": "Open File…"
+              },
+              "reuse": {
+                "de": "Datei öffnen…",
+                "en": "Open File…"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "shell.navigate"
+                ]
+              }
+            }
           }
         ],
         "config": {
@@ -30633,11 +33475,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Hexagonal Cut Concrete Forest Left",
+                          "de": "Sechseckschnitt-Betonwald links",
                           "en": "Hexagonal Cut Concrete Forest Left"
                         },
                         "reuse": {
-                          "de": "Hexagonal Cut Concrete Forest Left",
+                          "de": "Sechseckschnitt-Betonwald links",
                           "en": "Hexagonal Cut Concrete Forest Left"
                         }
                       },
@@ -30646,11 +33488,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Base",
+                          "de": "Sockel",
                           "en": "Base"
                         },
                         "reuse": {
-                          "de": "Base",
+                          "de": "Sockel",
                           "en": "Base"
                         }
                       },
@@ -30659,11 +33501,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Bridge",
+                          "de": "Brücke",
                           "en": "Bridge"
                         },
                         "reuse": {
-                          "de": "Bridge",
+                          "de": "Brücke",
                           "en": "Bridge"
                         }
                       },
@@ -30672,11 +33514,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capital",
+                          "de": "Kapitell",
                           "en": "Capital"
                         },
                         "reuse": {
-                          "de": "Capital",
+                          "de": "Kapitell",
                           "en": "Capital"
                         }
                       },
@@ -30685,11 +33527,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony Backslash",
+                          "de": "Kapsel mit Balkon Rückschrägstrich",
                           "en": "Capsule With Balcony Backslash"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony Backslash",
+                          "de": "Kapsel mit Balkon Rückschrägstrich",
                           "en": "Capsule With Balcony Backslash"
                         }
                       },
@@ -30698,11 +33540,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony J",
+                          "de": "Kapsel mit Balkon J",
                           "en": "Capsule With Balcony J"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony J",
+                          "de": "Kapsel mit Balkon J",
                           "en": "Capsule With Balcony J"
                         }
                       },
@@ -30711,11 +33553,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony L",
+                          "de": "Kapsel mit Balkon L",
                           "en": "Capsule With Balcony L"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony L",
+                          "de": "Kapsel mit Balkon L",
                           "en": "Capsule With Balcony L"
                         }
                       },
@@ -30724,11 +33566,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony P",
+                          "de": "Kapsel mit Balkon P",
                           "en": "Capsule With Balcony P"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony P",
+                          "de": "Kapsel mit Balkon P",
                           "en": "Capsule With Balcony P"
                         }
                       },
@@ -30737,11 +33579,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony S",
+                          "de": "Kapsel mit Balkon S",
                           "en": "Capsule With Balcony S"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony S",
+                          "de": "Kapsel mit Balkon S",
                           "en": "Capsule With Balcony S"
                         }
                       },
@@ -30750,11 +33592,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Capsule With Balcony Slash",
+                          "de": "Kapsel mit Balkon Schrägstrich",
                           "en": "Capsule With Balcony Slash"
                         },
                         "reuse": {
-                          "de": "Capsule With Balcony Slash",
+                          "de": "Kapsel mit Balkon Schrägstrich",
                           "en": "Capsule With Balcony Slash"
                         }
                       },
@@ -30763,11 +33605,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "First Storey Tambour",
+                          "de": "Tambour erstes Geschoss",
                           "en": "First Storey Tambour"
                         },
                         "reuse": {
-                          "de": "First Storey Tambour",
+                          "de": "Tambour erstes Geschoss",
                           "en": "First Storey Tambour"
                         }
                       },
@@ -30776,11 +33618,11 @@
                     {
                       "label": {
                         "native": {
-                          "de": "Last Storey Tambour",
+                          "de": "Tambour letztes Geschoss",
                           "en": "Last Storey Tambour"
                         },
                         "reuse": {
-                          "de": "Last Storey Tambour",
+                          "de": "Tambour letztes Geschoss",
                           "en": "Last Storey Tambour"
                         }
                       },
@@ -30942,6 +33784,71 @@
                 "en": "Choose on or off for this setting."
               }
             }
+          },
+          {
+            "code": "puzzle.kit-in.too-many-rows",
+            "label": {
+              "native": {
+                "de": "Nichts wurde importiert: Eine Liste des Katalogs darf höchstens {limit} Einträge enthalten.",
+                "en": "Nothing was imported: one list of the catalog may hold at most {limit} entries."
+              },
+              "reuse": {
+                "de": "Nichts wurde importiert: Eine Liste des Katalogs darf höchstens {limit} Einträge enthalten.",
+                "en": "Nothing was imported: one list of the catalog may hold at most {limit} entries."
+              }
+            }
+          },
+          {
+            "code": "puzzle.kit-in.too-many-items",
+            "label": {
+              "native": {
+                "de": "Nichts wurde importiert: Katalog und Arten dieses Dokuments dürfen zusammen höchstens {limit} Einträge enthalten.",
+                "en": "Nothing was imported: the catalog and the kinds of this document may hold at most {limit} entries together."
+              },
+              "reuse": {
+                "de": "Nichts wurde importiert: Katalog und Arten dieses Dokuments dürfen zusammen höchstens {limit} Einträge enthalten.",
+                "en": "Nothing was imported: the catalog and the kinds of this document may hold at most {limit} entries together."
+              }
+            }
+          },
+          {
+            "code": "puzzle.kit-in.too-many-changes",
+            "label": {
+              "native": {
+                "de": "Nichts wurde importiert: Ein Katalog darf höchstens {limit} Änderungen bewirken.",
+                "en": "Nothing was imported: one catalog may make at most {limit} changes."
+              },
+              "reuse": {
+                "de": "Nichts wurde importiert: Ein Katalog darf höchstens {limit} Änderungen bewirken.",
+                "en": "Nothing was imported: one catalog may make at most {limit} changes."
+              }
+            }
+          },
+          {
+            "code": "puzzle.kit-in.too-large",
+            "label": {
+              "native": {
+                "de": "Nichts wurde importiert: Ein Katalog darf höchstens {limit} KiB groß sein.",
+                "en": "Nothing was imported: a catalog may be at most {limit} KiB large."
+              },
+              "reuse": {
+                "de": "Nichts wurde importiert: Ein Katalog darf höchstens {limit} KiB groß sein.",
+                "en": "Nothing was imported: a catalog may be at most {limit} KiB large."
+              }
+            }
+          },
+          {
+            "code": "puzzle.kit-in.invalid",
+            "label": {
+              "native": {
+                "de": "Nichts wurde importiert: Das ist kein lesbarer Baukastenkatalog.",
+                "en": "Nothing was imported: this is not a readable kit catalog."
+              },
+              "reuse": {
+                "de": "Nichts wurde importiert: Das ist kein lesbarer Baukastenkatalog.",
+                "en": "Nothing was imported: this is not a readable kit catalog."
+              }
+            }
           }
         ],
         "iconId": "puzzle",
@@ -31060,8 +33967,12 @@
             "form": "design"
           },
           "artifactSchema": "puzzle.5d",
-          "exportFormats": [],
-          "importFormats": [],
+          "exportFormats": [
+            "s.puzzle.puzzle5d@1/*"
+          ],
+          "importFormats": [
+            "s.puzzle.puzzle5d@1/*"
+          ],
           "ports": [
             {
               "direction": "in",
@@ -31129,13 +34040,6 @@
           ]
         },
         "keybindings": [
-          {
-            "action": {
-              "action": "engagementAbort",
-              "controllerId": "s.puzzle.puzzle5d@1/*#editor"
-            },
-            "keys": "escape"
-          },
           {
             "action": {
               "action": "deleteSelection",
@@ -31219,6 +34123,13 @@
               "controllerId": "s.puzzle.puzzle5d@1/*#editor"
             },
             "keys": "mod+v"
+          },
+          {
+            "action": {
+              "action": "clearSelection",
+              "controllerId": "s.puzzle.puzzle5d@1/*#editor"
+            },
+            "keys": "escape"
           },
           {
             "action": {

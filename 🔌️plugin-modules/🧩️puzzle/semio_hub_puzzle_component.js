@@ -5345,7 +5345,7 @@ async function fetchCompile (url) {
     _fs = _fs || await import('node:fs/promises');
     return WebAssembly.compile(await _fs.readFile(url));
   }
-  return (String(url).endsWith("component.core.wasm") ? ((url)=>{const parts=Array.from({length:6},(_,i)=>fetch(String(url).replace(/\.wasm$/,`.${i}.wasm`)));const{readable,writable}=new TransformStream();(async()=>{for(const part of parts){const r=await part;if(!r.ok)throw new Error(`failed to fetch Wasm: ${r.status} ${r.url}`);await r.body.pipeTo(writable,{preventClose:true});}await writable.close();})().catch((e)=>writable.abort(e).catch(()=>{}));return Promise.resolve(new Response(readable,{headers:{"Content-Type":"application/wasm"}}));})(url) : fetch(url)).then(WebAssembly.compileStreaming);
+  return fetch(url).then(WebAssembly.compileStreaming);
 }
 
 const symbolCabiDispose = Symbol.for('cabiDispose');
